@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4">MovieMatchMaker</h1>
+    <p class="lead">
+        Manage your favorite movies and actors, then let AI write reviews and tweets
+        and analyze their sentiment.
+    </p>
+
+    <div class="row mt-5">
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Movies" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Movies</h3>
+                        <p class="card-text">
+                            Add, edit, and browse movies, upload posters, and see AI-generated
+                            reviews with sentiment analysis.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a asp-controller="Actors" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Actors</h3>
+                        <p class="card-text">
+                            Manage actors, upload photos, and view AI-generated “tweets”
+                            and their overall sentiment.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <a asp-controller="ActorMovies" asp-action="Index" class="text-decoration-none">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h3 class="card-title">Relationships</h3>
+                        <p class="card-text">
+                            Link actors to their movies and prevent duplicate relationships.
+                        </p>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+@section PosterMarquee {
+    <div class="poster-belt-wrapper">
+        <div class="poster-belt">
+            <div class="poster-track">
+                <!-- first sequence of blocks -->
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+
+                <!-- duplicate sequence to make the loop seamless -->
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+                <div class="poster-block"></div>
+            </div>
+        </div>
+    </div>
+
+}

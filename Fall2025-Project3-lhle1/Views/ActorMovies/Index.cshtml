@@ -1,0 +1,36 @@
+﻿@model IEnumerable<Fall2025_Project3_lhle1.Models.ActorMovie>
+
+@{
+    ViewData["Title"] = "Relationships";
+}
+
+<h1>Relationships</h1>
+
+<p>
+    <a asp-action="Create">Create Relationship</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Actor</th>
+            <th>Movie</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Actor?.Name</td>
+                <td>@item.Movie?.Title</td>
+                <td>
+    <a asp-action="Details" asp-route-id="@item.Id" class="imdb-link-pill">Details</a>
+    <a asp-action="Edit" asp-route-id="@item.Id" class="imdb-link-pill">Edit</a>
+    <a asp-action="Delete" asp-route-id="@item.Id" class="imdb-link-pill">Delete</a>
+</td>
+
+            </tr>
+        }
+    </tbody>
+</table>

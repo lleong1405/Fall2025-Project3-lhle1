@@ -1,0 +1,9 @@
+﻿namespace Fall2025_Project3_lhle1.Models
+{
+    public class AzureOpenAIOptions
+    {
+        public string Endpoint { get; set; } = string.Empty;
+        public string DeploymentName { get; set; } = string.Empty;
+        public string ApiKey { get; set; } = string.Empty;
+    }
+}

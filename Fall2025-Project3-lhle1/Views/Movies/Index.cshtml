@@ -1,0 +1,54 @@
+﻿@model IEnumerable<Fall2025_Project3_lhle1.Models.Movie>
+
+@{
+    ViewData["Title"] = "Movies";
+}
+
+<div class="page-title-bar">
+    <h1>Movies</h1>
+    <a asp-action="Create" class="btn btn-primary">+ Add Movie</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.ImdbUrl)</th>
+            <th>@Html.DisplayNameFor(model => model.Genre)</th>
+            <th>@Html.DisplayNameFor(model => model.Year)</th>
+            <th>Poster</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model)
+{
+        <tr>
+            <td>@item.Title</td>
+            <td>
+                <a href="@item.ImdbUrl" target="_blank">@item.ImdbUrl</a>
+            </td>
+            <td>@item.Genre</td>
+            <td>@item.Year</td>
+            <td>
+                @{
+                    var hasPoster = item.Poster != null && item.Poster.Length > 0;
+                }
+                @if (hasPoster)
+                {
+                    <span>Poster uploaded</span>
+                }
+                else
+                {
+                    <span>No poster</span>
+                }
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-id="@item.Id" class="imdb-link-pill">Details</a>
+                <a asp-action="Edit" asp-route-id="@item.Id" class="imdb-link-pill">Edit</a>
+                <a asp-action="Delete" asp-route-id="@item.Id" class="imdb-link-pill">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

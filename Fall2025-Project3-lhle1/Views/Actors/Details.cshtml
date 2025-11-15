@@ -1,0 +1,85 @@
+﻿@using System
+@model Fall2025_Project3_lhle1.Models.ActorDetailsViewModel
+
+@{
+    ViewData["Title"] = "Actor Details";
+    var actor = Model!.Actor;   // required
+    var photo = actor.Photo;
+}
+
+<h1>@actor.Name</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        @if (photo is { Length: > 0 })
+        {
+            var base64 = Convert.ToBase64String(photo!);
+            var imgSrc = $"data:image/jpeg;base64,{base64}";
+            <img src="@imgSrc"
+                 alt="@actor.Name photo"
+                 class="img-fluid rounded" />
+        }
+        else
+        {
+            <p><em>No photo uploaded.</em></p>
+        }
+    </div>
+
+    <div class="col-md-8">
+        <p><strong>Gender:</strong> @actor.Gender</p>
+        <p><strong>Age:</strong> @actor.Age</p>
+        <p>
+            <strong>IMDb:</strong>
+            <a href="@actor.ImdbUrl" target="_blank">
+                @actor.ImdbUrl
+            </a>
+        </p>
+    </div>
+</div>
+
+@if (Model!.Movies.Any())
+{
+    <h3>Movies</h3>
+    <ul>
+        @foreach (var movie in Model.Movies)
+        {
+            <li>@movie.Title (@movie.Year)</li>
+        }
+    </ul>
+}
+
+@if (Model.Reviews.Any())
+{
+    <h3>
+        Overall Sentiment: @Model.OverallSentimentLabel
+        (@Model.OverallScore.ToString("0.00"))
+    </h3>
+
+    <h4>AI-generated Tweets &amp; VaderSharp2 Sentiment</h4>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tweet</th>
+                <th>Sentiment (score)</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var r in Model.Reviews)
+        {
+            <tr>
+                <td>@r.Text</td>
+                <td>@r.Label (@r.Score.ToString("0.00"))</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
+else
+{
+    <p><em>No AI tweets available.</em></p>
+}
+
+    <a asp-action="Edit" asp-route-id="@actor.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</p>
